@@ -1,0 +1,37 @@
+# NOTICE
+
+署名：406464 — 大肥鱼 @ DeepSeek Harness
+
+## 这个包不含 REA 本体
+
+`rea-kit` 只是**接线与体检**的套件：它负责把上游的 REA（npm 包 `rea-agents`）注册进各个 agent 宿主、探测分析引擎是否就位、验证配置是否真的可用、并提供可回滚的安装流程。
+
+- 本包**不捆绑** `rea-agents`、不含任何上游源码、不含 Ghidra / Hopper / JADX / TShark / WABT / sigrok / Binwalk / Unblob 等任何第三方程序。
+- 上游按 **它自己的许可证** 分发；获取方式固定为版本锁定的 `npx -y rea-agents@<pin>` 或使用者本机已有的 `rea` 可执行文件。上游版本与许可证条款请自行核对：`docs/ENGINES.md` 与 `package.json` 的 `_upstream` 字段。
+- 本包自己的代码与文档（`lib/`、`scripts/`、`docs/`、`skill/`、`README/LICENSE/NOTICE`）按 MIT 授权，作者为上文署名。
+
+## 版本固定纪律
+
+套件里所有会对外获取代码的动作都**锁死版本号**（不浮动 `@latest`）。原因：MCP 工具清单与输入 schema 会随版本漂移，浮动版本会让 agent 的调用准备与文档失配，出问题也无法复现。
+
+- 固定值来自 `package.json` 的 `_upstream.pinnedVersion`。
+- 想升级：改这个字段，重跑 `node scripts/verify.mjs` 与 `node scripts/status.mjs`，确认新版本的工具清单仍能被宿主加载。
+
+## 隐私与分发
+
+本包的 `scripts/scrub.mjs` 是**发布硬闸**：任何绝对盘符路径、家目录路径、用户名、IP、密钥样式串、数据库/日志/截图/备份文件都会被拦下，不通过就不出包。原因是这类套件天生会读宿主配置——里面常有真实路径、机器名，个别宿主配置里还有 token。
+
+分发前自查：
+
+```bash
+node scripts/attest.mjs
+node scripts/scrub.mjs
+node scripts/selfcheck.mjs
+node scripts/pack.mjs
+```
+
+## 免责声明
+
+本包不改变任何分析引擎的行为，不代为下载引擎，不代为授权任何商业软件逆向。使用者需自行确认其分析目标所在地的法律与所安装引擎的许可条款。
+
+署名：406464 — 大肥鱼 @ DeepSeek Harness
