@@ -21,7 +21,9 @@ const PKG_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 function main() {
   const args = parseArgs();
   const pkg = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'package.json'), 'utf8'));
-  const name = `${pkg.name}-${pkg.version}`;
+  // 作用域名（@scope/pkg）直接拼会造出 dist/@scope/pkg-1.0.0.zip 这种带路径分隔符的文件名，
+// 目录名取非作用域那一段：解压后就是文档里让人 cd 进去的那个名字。
+const name = `${String(pkg.name).split('/').pop()}-${pkg.version}`;
 
   head('打包前检查');
 

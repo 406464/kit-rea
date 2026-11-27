@@ -15,10 +15,11 @@
 | 用途 | 名字 |
 |---|---|
 | GitHub 仓库 | **`kit-rea`** |
-| npm 包名 / CLI | `rea-kit` |
+| npm 包名 | **`@bb406/rea-kit`**（`rea-kit` 这个名字被 npm 以「与既有包 `reakit` 过于近似」拒了，403；按 npm 自己的建议改用作用域名） |
+| CLI / 目录名 / bin | `rea-kit`（`npx @bb406/rea-kit`、`npm i -g @bb406/rea-kit` 之后命令仍是 `rea-kit`） |
 | 上游本体（不在本包内） | `rea-agents`，版本锁定见 `package.json` 的 `_upstream.pinnedVersion`（上游：<https://github.com/morluto/rea>） |
 
-The repo is `kit-rea`; the installable package name is `rea-kit`. Neither ships the REA code itself — upstream stays a version-pinned dependency you fetch.
+The repo is `kit-rea`; on npm the package is `@bb406/rea-kit` — the bare name `rea-kit` was rejected by npm as too similar to the existing package `reakit`. The CLI binary stays `rea-kit`. Neither ships the REA code itself; upstream stays a version-pinned dependency you fetch.
 
 ## 1. 为什么需要它 / Why
 
