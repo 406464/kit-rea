@@ -67,7 +67,3 @@
 ## 7. 与其它套件的关系
 
 `rea-kit` 只管「把 REA 接进来并验通」。逆向作业本身的路线选择（先看什么、什么时候用运行时观测、怎么记证据）见 `docs/ROUTING.md` 与 `skill/SKILL.md`。
-
----
-
-署名：406464 — 大肥鱼 @ DeepSeek Harness

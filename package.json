@@ -1,6 +1,6 @@
 {
   "name": "rea-kit",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "把 REA（逆向工程 MCP 工具族）接进任意 agent 宿主的一体化套件：版本固定、宿主注册、引擎自检、可回滚，带面向人和面向 agent 的两份安装手册。",
   "author": "署名：406464 — 大肥鱼 @ DeepSeek Harness",
   "license": "MIT",

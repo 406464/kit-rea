@@ -65,7 +65,3 @@ node scripts/doctor.mjs      # 上游自己的可用性判断
 
 - 报错点名某个工具版本 → 按它说的版本装，别猜。
 - 不确定就先 `node scripts/doctor.mjs`，它给出的可用性结论比我们的路径探测更接近真实。
-
----
-
-署名：406464 — 大肥鱼 @ DeepSeek Harness

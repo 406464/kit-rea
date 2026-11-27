@@ -22,7 +22,9 @@ export const SIGN_TEXT = '署名：406464 — 大肥鱼 @ DeepSeek Harness';
 export const SIGN_LEGACY = ['dsh', '@406464'].join('');
 
 const CODE_EXT = new Set(['.js', '.mjs', '.cjs', '.ts']);
-const DOC_FILES = ['README.md', 'NOTICE', 'LICENSE'];
+// 署名只留在法律与元数据层；README.md 与 docs/*.md 属「介绍」，不留署名
+const DOC_FILES = ['NOTICE', 'LICENSE'];
+const INTRO_FILES = ['README.md', ...(fs.existsSync(path.join(PKG_DIR, 'docs')) ? fs.readdirSync(path.join(PKG_DIR, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`) : [])];
 
 function walk(dir, out = []) {
   let entries = [];
@@ -81,14 +83,20 @@ export function attest(pkgDir = PKG_DIR) {
     else checks.push(f);
   }
 
-  // 3. docs/*.md
-  const docsDir = path.join(pkgDir, 'docs');
-  const docs = fs.existsSync(docsDir) ? fs.readdirSync(docsDir).filter((f) => f.endsWith('.md')) : [];
-  if (!docs.length) issues.push('docs/ 下没有 .md');
-  for (const f of docs) {
-    const t = read(path.join(docsDir, f)) ?? '';
-    if (!t.includes(SIGN_TEXT)) issues.push(`docs/${f} 里没有权威署名`);
-    else checks.push(`docs/${f}`);
+  // 3. 反向断言：介绍层（README.md / docs/*.md / package.json description）出现署名 = 违规
+  for (const rel of INTRO_FILES) {
+    const t = read(path.join(pkgDir, rel));
+    if (t === null) continue;
+    if (t.includes(SIGN_TEXT)) issues.push(`${rel} 里出现了署名：介绍不留署名（署名只留 LICENSE/NOTICE/元数据/源码头）`);
+  }
+  {
+    const t = read(path.join(pkgDir, 'package.json'));
+    if (t) {
+      try {
+        const d = JSON.parse(t).description || '';
+        if (d.includes(SIGN_TEXT)) issues.push('package.json 的 description 里带了署名：介绍不留');
+      } catch { /* 上面已有解析检查 */ }
+    }
   }
 
   // 4. 源码文件头

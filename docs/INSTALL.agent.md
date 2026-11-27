@@ -110,7 +110,3 @@ node scripts/attest.mjs && node scripts/scrub.mjs && node scripts/selfcheck.mjs 
 | 需要改上游注册（codex/cursor…） | 先 `--dry-run` 出计划 → 转述 → 才 `--yes` |
 | 全绿但会话里没工具 | 重启/看宿主启动错误，不重复安装 |
 | 目标只要静态结构分析 | 不需要任何引擎，直接开工 |
-
----
-
-署名：406464 — 大肥鱼 @ DeepSeek Harness

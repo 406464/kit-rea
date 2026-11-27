@@ -140,7 +140,3 @@ node scripts/pack.mjs       # 三关不过就不出包
 3. **宿主配置里常有本机路径**：`snippet.mjs` 与 `status.mjs` 的输出含真实路径，别截图发群里；包内的 `scrub` 闸就是为这条设计的。
 
 想让额外字符串也被拦下：`node scripts/scrub.mjs --deny-file 黑名单.txt`（每行一条）。
-
----
-
-署名：406464 — 大肥鱼 @ DeepSeek Harness
