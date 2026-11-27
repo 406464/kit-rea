@@ -20,9 +20,6 @@
     "rea-kit": "./scripts/install.mjs"
   },
   "scripts": {
-    "install": "node scripts/install.mjs",
-    "uninstall": "node scripts/uninstall.mjs",
-    "status": "node scripts/status.mjs",
     "verify": "node scripts/verify.mjs",
     "preflight": "node scripts/preflight.mjs",
     "doctor": "node scripts/doctor.mjs",
@@ -31,13 +28,26 @@
     "selfcheck": "node scripts/selfcheck.mjs",
     "attest": "node scripts/attest.mjs",
     "scrub": "node scripts/scrub.mjs",
-    "pack": "node scripts/pack.mjs"
+    "pack": "node scripts/pack.mjs",
+    "kit:install": "node scripts/install.mjs",
+    "kit:uninstall": "node scripts/uninstall.mjs",
+    "kit:status": "node scripts/status.mjs"
   },
-  "keywords": ["rea", "mcp", "reverse-engineering", "ghidra", "agent", "install"],
+  "keywords": [
+    "rea",
+    "mcp",
+    "reverse-engineering",
+    "ghidra",
+    "agent",
+    "install"
+  ],
   "_upstream": {
     "package": "rea-agents",
     "pinnedVersion": "6.8.0",
     "entrypoint": "scripts/rea.mjs",
     "repo": "https://github.com/morluto/rea"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
