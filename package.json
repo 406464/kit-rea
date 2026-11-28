@@ -1,6 +1,6 @@
 {
   "name": "@bb406/rea-kit",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Wires the REA reverse-engineering MCP tool family into agent hosts: pinned upstream version, host registration, engine probe, verifiable assertions, one-command rollback. Ships no REA binary and bundles no analysis engines.",
   "author": "署名：406464 — 大肥鱼 @ DeepSeek Harness",
   "license": "MIT",
